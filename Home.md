@@ -209,16 +209,22 @@ dt comes with a minimal set of options as follows:
      -E|--exfile {file}   exclude directories listed in {file}
      -h|--help            this info
      -m|--md5             MD5 hash files and compare (disables -q|--quick and -s|--sha256 modes)
-     -p|--preserve        preserve ATIME when hashing files (must have appropriate priviledges)
+     -p|--preserve        preserve ATIME when hashing files (must have appropriate privileges)
      -q|--quick           do quick comparisons only
      -s|--sha256          SHA256 hash files and compare (disables -q|--quick and -m|--md5 modes)
      -v|--version         display version information
      -w|--write {file}    write directory tree to file
 ***
 
-The -l option is disabled.
+The -a|--atime option reports on any change to the last access times.  This option enables the -p|--preserve option.
 
-The -q option detects new and missing files and changes in file size.
+The -e|--exdir and -E|--exfile options allow you to exclude directories.
+
+The -p|--preserve option attempts to preserve the last access time when files are hashed.  This only works if you have sufficient privileges to change atime and mtime.
+
+The -q option detects new and missing files and changes in file size.  This disables -m|--md5 and -s|--sha256 mode.
+
+The -m|--md5 and -s|--sha256 options enable file hashing, these are mutually exclusive and either option disables -q|--quick mode.
 
 The -d option is only useful if dt is compiled with --enable-debug.
 
