@@ -7,9 +7,9 @@ http://www.uberadmin.com/dt/
 
 ## You can use difftree to monitor your content tree for changes
 
-dt is short for difftree and it is a fast directory comparison tool.
+If you setup difftree to run out of cron, then you will have a simple history of changes to a directory tree.  This is not a replacement for a file integrity monitor like Tripwire or Osiris but it is very fast and simple to setup and use.
 
-## Why use it?
+Here is an example wrapper script to run from cron.  It generates a difftree file then compares it to the last version of the file.  The output is sent to the system administrator.
 
 ***
     #!/bin/sh
@@ -56,3 +56,14 @@ dt is short for difftree and it is a fast directory comparison tool.
     # done
     exit
 ***
+
+If nothing has changed since the last run, then the e-mail contains the following four lines.
+
+***
+    Processing file [/var/log/dt/current.dt]
+    Read [181] and loaded [181] lines from file about [/var/httpd/htdocs/] dated [2015/12/29@22:25:12]
+    Processing file [/var/log/dt/htdocs.20151229222548.dt]
+    Read [181] and loaded [181] lines from file about [/var/httpd/htdocs/] dated [2015/12/29@22:25:48]
+***
+
+If, on the other hand, something has, the e-mail will include the standard output of difftree showing what specifically has changed across the target directory tree.  This is very handy for spotting silly things that should not be happening in your htdocs tree.
