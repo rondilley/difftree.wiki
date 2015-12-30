@@ -199,16 +199,21 @@ The third column is the fully qualified filename.
 dt comes with a minimal set of options as follows:
 
 ***
-    % ./dt -h
-    
-    syntax: dt [options] {dir}|{file} [{dir}|{file} ...]
-     -d {lvl}   enable debugging info
-     -h         this info
-     -l {dir}   directory to create logs in (default: /var/log/dt)
-     -m         hash files and compare (disables -q|--quick mode)
-     -q         do quick comparisons only
-     -v         display version information
-     -w {file}  write directory tree to file
+% dt --help
+dt v0.5.8 [Dec 29 2015 - 21:28:09]
+
+syntax: difftree [options] {dir}|{file} [{dir} ...]
+ -a|--atime           show last access time changes (enables -p|--preserve)
+ -d|--debug (0-9)     enable debugging info
+ -e|--exdir {dir}     exclude {dir}
+ -E|--exfile {file}   exclude directories listed in {file}
+ -h|--help            this info
+ -m|--md5             MD5 hash files and compare (disables -q|--quick and -s|--sha256 modes)
+ -p|--preserve        preserve ATIME when hashing files (must have appropriate priviledges)
+ -q|--quick           do quick comparisons only
+ -s|--sha256          SHA256 hash files and compare (disables -q|--quick and -m|--md5 modes)
+ -v|--version         display version information
+ -w|--write {file}    write directory tree to file
 ***
 
 The -l option is disabled.
