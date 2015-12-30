@@ -179,7 +179,7 @@ The change types are as follows:
     g      GID changed
     p      Permissions changed
     mt     Modify time changed
-    at     Access time changed (disabled)
+    at     Access time changed (new)
     ct     Create time changed (disabled)
     md5    MD5 file hash has changed
     sha256 SHA256 file hash has changed
